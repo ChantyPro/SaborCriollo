@@ -22,6 +22,7 @@ const ProtectedRoute = ({ children, roles }) => {
   if (roles && !roles.includes(user.rol)) {
     if (user.rol === 'admin') return <Navigate to="/admin" replace />;
     if (user.rol === 'waiter' || user.rol === 'mesero') return <Navigate to="/waiter" replace />;
+    if (user.rol === 'cliente') return <Navigate to="/client" replace />;
     return <Navigate to="/login" replace />;
   }
 

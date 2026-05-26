@@ -64,6 +64,25 @@ const Navbar = () => {
                 </li>
               </>
             )}
+            {user?.rol === 'cliente' && (
+              <>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/client">Dashboard</Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/client/menu">Menú</Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/client/nuevo-pedido">Pedido Local</Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/client/domicilio">Domicilio</Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/client/pedidos">Mis Pedidos</Link>
+                </li>
+              </>
+            )}
           </ul>
           <ul className="navbar-nav">
             <li className="nav-item dropdown">
@@ -74,7 +93,7 @@ const Navbar = () => {
               <ul className="dropdown-menu dropdown-menu-end">
                 <li><span className="dropdown-item-text text-muted">
                   <i className="bi bi-shield me-1"></i>
-                  {user?.rol === 'admin' ? 'Administrador' : (user?.rol === 'waiter' || user?.rol === 'mesero') ? 'Mesero' : user?.rol}
+                  {user?.rol === 'admin' ? 'Administrador' : (user?.rol === 'waiter' || user?.rol === 'mesero') ? 'Mesero' : (user?.rol === 'cliente' ? 'Cliente' : user?.rol)}
                 </span></li>
                 <li><hr className="dropdown-divider" /></li>
                 <li><button className="dropdown-item text-danger" onClick={handleLogout}>

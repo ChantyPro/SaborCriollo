@@ -17,6 +17,11 @@ import WaiterMenu from './components/waiter/Menu';
 import WaiterMesas from './components/waiter/Mesas';
 import WaiterNuevoPedido from './components/waiter/NuevoPedido';
 import WaiterPedidos from './components/waiter/Pedidos';
+import ClientDashboard from './components/client/Dashboard';
+import ClientMenu from './components/client/Menu';
+import ClientPedidos from './components/client/Pedidos';
+import ClientNuevoPedido from './components/client/NuevoPedido';
+import ClientDomicilio from './components/client/Domicilio';
 import './App.css';
 
 const Layout = ({ children }) => {
@@ -36,6 +41,7 @@ const HomeRedirect = () => {
   if (!user) return <Navigate to="/login" replace />;
   if (user.rol === 'admin') return <Navigate to="/admin" replace />;
   if (user.rol === 'waiter' || user.rol === 'mesero') return <Navigate to="/waiter" replace />;
+  if (user.rol === 'cliente') return <Navigate to="/client" replace />;
   return <Navigate to="/login" replace />;
 };
 
@@ -84,6 +90,22 @@ const App = () => {
           } />
           <Route path="/waiter/pedidos" element={
             <ProtectedRoute roles={['waiter', 'mesero']}><WaiterPedidos /></ProtectedRoute>
+          } />
+
+          <Route path="/client" element={
+            <ProtectedRoute roles={['cliente']}><ClientDashboard /></ProtectedRoute>
+          } />
+          <Route path="/client/menu" element={
+            <ProtectedRoute roles={['cliente']}><ClientMenu /></ProtectedRoute>
+          } />
+          <Route path="/client/pedidos" element={
+            <ProtectedRoute roles={['cliente']}><ClientPedidos /></ProtectedRoute>
+          } />
+          <Route path="/client/nuevo-pedido" element={
+            <ProtectedRoute roles={['cliente']}><ClientNuevoPedido /></ProtectedRoute>
+          } />
+          <Route path="/client/domicilio" element={
+            <ProtectedRoute roles={['cliente']}><ClientDomicilio /></ProtectedRoute>
           } />
 
           <Route path="*" element={<Navigate to="/" replace />} />

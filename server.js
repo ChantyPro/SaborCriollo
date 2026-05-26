@@ -39,14 +39,14 @@ app.use('/api/roles', verifyJwt, authorizeRoles('admin'), rolesRoutes);
 app.use('/api/usuarios', verifyJwt, authorizeRoles('admin'), usuariosRoutes);
 app.use('/api/categorias', verifyJwt, categoriasRoutes);
 app.use('/api/productos', verifyJwt, productosRoutes);
-app.use('/api/sucursales', verifyJwt, authorizeRoles('admin', 'manager'), sucursalesRoutes);
+app.use('/api/sucursales', verifyJwt, authorizeRoles('admin', 'manager', 'cliente'), sucursalesRoutes);
 app.use('/api/mesas', verifyJwt, authorizeRoles('admin', 'manager', 'waiter', 'mesero'), mesasRoutes);
 app.use('/api/pedidos', verifyJwt, authorizeRoles('admin', 'manager', 'waiter', 'mesero', 'cliente'), pedidosRoutes);
-app.use('/api/pedido-items', verifyJwt, authorizeRoles('admin', 'manager', 'waiter', 'mesero'), pedidoItemsRoutes);
-app.use('/api/domicilios', verifyJwt, authorizeRoles('admin', 'manager', 'waiter', 'mesero'), domiciliosRoutes);
-app.use('/api/metodos-pago', verifyJwt, authorizeRoles('admin', 'manager'), metodosPagoRoutes);
+app.use('/api/pedido-items', verifyJwt, authorizeRoles('admin', 'manager', 'waiter', 'mesero', 'cliente'), pedidoItemsRoutes);
+app.use('/api/domicilios', verifyJwt, authorizeRoles('admin', 'manager', 'waiter', 'mesero', 'cliente'), domiciliosRoutes);
+app.use('/api/metodos-pago', verifyJwt, authorizeRoles('admin', 'manager', 'cliente'), metodosPagoRoutes);
 app.use('/api/pagos', verifyJwt, authorizeRoles('admin', 'manager'), pagosRoutes);
-app.use('/api/estados-pedido', verifyJwt, authorizeRoles('admin', 'manager', 'waiter', 'mesero'), estadosPedidoRoutes);
+app.use('/api/estados-pedido', verifyJwt, authorizeRoles('admin', 'manager', 'waiter', 'mesero', 'cliente'), estadosPedidoRoutes);
 
 app.get('/ping', (req, res) => {
   res.json({ ok: true });
